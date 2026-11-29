@@ -58,8 +58,8 @@ GitHub Pages only serves static files, so all secrets and rules live in Supabase
 - Participant list, households and exclusions. This data lives only in Supabase and is **never committed to the repo**.
 
 ## Build order
-1. Supabase project, tables, security rules and functions (draw, wish lists, messages, status)
-2. Site skeleton with festive theme, deployed to GitHub Pages
+1. ✅ Supabase project, tables, security rules and functions (draw, wish lists, messages, status)
+2. ✅ Site skeleton with festive theme, deployed to GitHub Pages
 3. Participant view: match, giftee's wish list, own wish list, done-shopping checkbox, countdown
 4. Anonymous questions
 5. Organizer view: participants, households and exclusions, draw/redraw, status board, past years
