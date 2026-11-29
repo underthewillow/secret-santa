@@ -44,7 +44,15 @@ GitHub Pages only serves static files, so all secrets and rules live in Supabase
 - Tokens are long random strings sent in the URL fragment (`#t=...`), which browsers don't send to servers or store in server logs.
 - The organizer has a separate admin token for organizer actions.
 
-> Caveat: as the owner of the Supabase project, the organizer *could* look up matches in the Supabase dashboard. The app never shows them, so the rule is simply: don't peek.
+- **The draw is one big gift circle** (A → B → C → … → A), so two people never simply swap gifts. It follows households and exclusions and avoids last year's pairs. If avoiding last year is impossible, it allows repeats and says so.
+- **First-time setup:** the first person to complete setup on the live site becomes the organizer. Set it up soon after the site goes live.
+
+> Caveats (honor system): the organizer *could* see matches by looking in the Supabase dashboard, or by opening someone else's personal link, since the organizer is the one who sends the links. The app never shows matches on organizer screens, so the rule is simply: don't peek.
+
+### Database
+- Supabase project: **Secret Santa** (`knbqulvmeczhzpsrptzv`, us-east-2)
+- Schema and API: [`supabase/migrations/`](../supabase/migrations/)
+- Self-checks: [`supabase/tests/checks.sql`](../supabase/tests/checks.sql). Run it in the Supabase SQL editor; it rolls itself back and should print `ALL CHECKS PASSED`. Only run it before real people are added: it creates an organizer inside its transaction, which fails once a real organizer exists.
 
 ## Entered in the app, not in the repo
 - Participant list, households and exclusions. This data lives only in Supabase and is **never committed to the repo**.
