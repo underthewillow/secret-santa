@@ -4,10 +4,23 @@
 
 const STORAGE_KEY = 'secret-santa-token';
 
+const TOKEN_RE = /^[A-Za-z0-9_=-]{16,}$/;
+
 export function tokenFromHash(hash: string): string | null {
   const params = new URLSearchParams(hash.replace(/^#/, ''));
   const t = params.get('t');
-  return t && /^[A-Za-z0-9_=-]{16,}$/.test(t) ? t : null;
+  return t && TOKEN_RE.test(t) ? t : null;
+}
+
+/**
+ * Finds the token in whatever someone pasted: the full link, a message that
+ * contains the link (e.g. the whole text they were sent), or just the code.
+ */
+export function tokenFromPasted(text: string): string | null {
+  const trimmed = text.trim();
+  const inLink = trimmed.match(/#t=([A-Za-z0-9_=-]+)/);
+  if (inLink) return TOKEN_RE.test(inLink[1]) ? inLink[1] : null;
+  return TOKEN_RE.test(trimmed) ? trimmed : null;
 }
 
 export function personalLink(token: string, base: string): string {

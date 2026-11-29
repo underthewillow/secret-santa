@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Full-bleed square: iOS rounds the corners itself. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#fdf9f2"/>
+      <stop offset="1" stop-color="#f3e6d2"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- snow dots -->
+  <g fill="#ffffff" opacity="0.9">
+    <circle cx="70" cy="80" r="9"/><circle cx="430" cy="64" r="7"/><circle cx="455" cy="190" r="6"/>
+    <circle cx="52" cy="230" r="6"/><circle cx="110" cy="440" r="8"/><circle cx="420" cy="430" r="9"/>
+  </g>
+  <!-- gift -->
+  <g transform="translate(96 104)">
+    <rect x="16" y="120" width="288" height="200" rx="18" fill="#b3261e"/>
+    <rect x="0" y="76" width="320" height="64" rx="14" fill="#8f1d17"/>
+    <rect x="136" y="76" width="48" height="244" fill="#1f5f3f"/>
+    <path d="M160 76 C 124 10, 52 8, 62 52 C 72 92, 160 76, 160 76 Z" fill="#1f5f3f"/>
+    <path d="M160 76 C 196 10, 268 8, 258 52 C 248 92, 160 76, 160 76 Z" fill="#1f5f3f"/>
+    <circle cx="160" cy="76" r="20" fill="#2a7a52"/>
+  </g>
+</svg>

@@ -2,10 +2,21 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="theme-color" content="#b3261e" />
+    <meta name="theme-color" content="#f8f1e6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1f19" media="(prefers-color-scheme: dark)" />
+
+    <!-- Home Screen app. Deliberately no start_url in the manifest: the saved
+         icon must reopen the person's own link (#t=...), not the bare site. -->
+    <link rel="manifest" href="/secret-santa/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/secret-santa/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Secret Santa" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
     <link rel="icon" type="image/svg+xml" href="/secret-santa/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

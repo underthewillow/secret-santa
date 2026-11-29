@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, type Me } from '../api';
+import { HomeScreenTip } from '../components/HomeScreenTip';
 import { Spinner } from '../components/Layout';
 import { MatchCard } from '../components/MatchCard';
 import { MyWishList } from '../components/MyWishList';
@@ -105,6 +106,7 @@ export function Participant({ token, justCreated, onForget, onLoaded }: Props) {
   return (
     <div className="stack">
       {justCreated && <OrganizerLinkNotice token={token} />}
+      {!justCreated && <HomeScreenTip />}
 
       <div>
         <h1>Hi, {me.name}!</h1>

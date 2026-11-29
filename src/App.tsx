@@ -33,6 +33,11 @@ export function App() {
     setToken(t);
   }, []);
 
+  const handleOpenLink = useCallback((t: string) => {
+    window.location.hash = `t=${t}`;
+    setToken(t);
+  }, []);
+
   const handleForget = useCallback(() => {
     forgetToken();
     history.replaceState(null, '', window.location.pathname);
@@ -50,7 +55,7 @@ export function App() {
           onLoaded={setTitle}
         />
       ) : (
-        <Home onSetupComplete={handleSetupComplete} />
+        <Home onSetupComplete={handleSetupComplete} onOpenLink={handleOpenLink} />
       )}
     </Layout>
   );

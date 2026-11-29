@@ -49,6 +49,13 @@ GitHub Pages only serves static files, so all secrets and rules live in Supabase
 
 > Caveats (honor system): the organizer *could* see matches by looking in the Supabase dashboard, or by opening someone else's personal link, since the organizer is the one who sends the links. The app never shows matches on organizer screens, so the rule is simply: don't peek.
 
+### iPhone Home Screen
+- Each person should open **their own link** in Safari, then Share → **Add to Home Screen**. The saved icon reopens that link.
+- Home Screen apps keep their own storage, separate from Safari, so the link itself is what identifies the person.
+- The manifest deliberately has **no `start_url`**: a fixed start page would drop the `#t=` link and open a blank home page.
+- If an icon ever opens without a link, the home page has a "Have your link?" box to paste it back in (a whole message works too).
+- Icons come from `assets/app-icon.svg`; run `npm run icons` after changing it.
+
 ### Database
 - Supabase project: **Secret Santa** (`knbqulvmeczhzpsrptzv`, us-east-2)
 - Schema and API: [`supabase/migrations/`](../supabase/migrations/)

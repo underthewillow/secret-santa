@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { countdownLabel, daysUntil, formatBudget } from './format';
-import { personalLink, tokenFromHash } from './token';
+import { personalLink, tokenFromHash, tokenFromPasted } from './token';
 
 describe('formatBudget', () => {
   it('shows whole dollars without cents', () => {
@@ -36,6 +36,16 @@ describe('tokens', () => {
     expect(tokenFromHash('')).toBeNull();
     expect(tokenFromHash('#t=short')).toBeNull();
     expect(tokenFromHash('#t=<script>alert(1)</script>')).toBeNull();
+  });
+  it('finds the token in a pasted link, a whole message, or on its own', () => {
+    expect(tokenFromPasted(`https://example.com/secret-santa/#t=${token}`)).toBe(token);
+    expect(tokenFromPasted(`Hi Sam! Here's your link:\nhttps://example.com/secret-santa/#t=${token}`)).toBe(token);
+    expect(tokenFromPasted(`  ${token}  `)).toBe(token);
+  });
+  it('rejects pasted text without a usable token', () => {
+    expect(tokenFromPasted('https://example.com/secret-santa/')).toBeNull();
+    expect(tokenFromPasted('hello')).toBeNull();
+    expect(tokenFromPasted('https://example.com/#t=short')).toBeNull();
   });
   it('builds a personal link that round-trips', () => {
     const link = personalLink(token, 'https://example.com/secret-santa/');
