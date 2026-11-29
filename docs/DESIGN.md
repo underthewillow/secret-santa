@@ -62,4 +62,4 @@ GitHub Pages only serves static files, so all secrets and rules live in Supabase
 2. ✅ Site skeleton with festive theme, deployed to GitHub Pages
 3. ✅ Participant view: match, giftee's wish list, own wish list, done-shopping checkbox, countdown
 4. ✅ Anonymous questions
-5. Organizer view: participants, households and exclusions, draw/redraw, status board, past years
+5. ✅ Organizer view: participants, households and exclusions, draw/redraw, status board, past years

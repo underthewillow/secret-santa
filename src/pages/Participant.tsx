@@ -4,6 +4,7 @@ import { Spinner } from '../components/Layout';
 import { MatchCard } from '../components/MatchCard';
 import { MyWishList } from '../components/MyWishList';
 import { SantaChat } from '../components/SantaChat';
+import { Organizer } from './Organizer';
 import { countdownLabel, formatBudget, formatExchangeDate } from '../lib/format';
 import { personalLink } from '../lib/token';
 import { countUnread, latestFromOther, readLastSeen, writeLastSeen } from '../lib/unread';
@@ -45,6 +46,7 @@ export function Participant({ token, justCreated, onForget, onLoaded }: Props) {
   const refresh = useCallback(async () => {
     setData(await api.getMe(token));
   }, [token]);
+  const [tab, setTab] = useState<'me' | 'organizer'>(justCreated ? 'organizer' : 'me');
 
   // Keep messages fresh: re-check every 30 seconds while the page is visible,
   // and right away when someone comes back to the tab.
@@ -113,6 +115,31 @@ export function Participant({ token, justCreated, onForget, onLoaded }: Props) {
         </div>
       </div>
 
+      {me.isOrganizer && (
+        <div className="tabs" role="tablist" aria-label="View">
+          <button
+            role="tab"
+            aria-selected={tab === 'me'}
+            className={`tab${tab === 'me' ? ' active' : ''}`}
+            onClick={() => setTab('me')}
+          >
+            My Secret Santa
+          </button>
+          <button
+            role="tab"
+            aria-selected={tab === 'organizer'}
+            className={`tab${tab === 'organizer' ? ' active' : ''}`}
+            onClick={() => setTab('organizer')}
+          >
+            Organizer tools
+          </button>
+        </div>
+      )}
+
+      {me.isOrganizer && tab === 'organizer' ? (
+        <Organizer token={token} onChanged={refresh} />
+      ) : (
+        <>
       {(unreadFromSanta > 0 || unreadFromGiftee > 0) && (
         <div className="notice new-messages" role="status">
           <strong>💬 You have new messages!</strong>
@@ -143,15 +170,7 @@ export function Participant({ token, justCreated, onForget, onLoaded }: Props) {
       )}
 
       <MyWishList token={token} items={data.myWishlist} onChanged={refresh} />
-
-      {me.isOrganizer && (
-        <section className="card">
-          <h2>Organizer tools</h2>
-          <p className="muted">
-            Coming soon: adding family members, households and exclusions, drawing names, and
-            seeing who's done shopping.
-          </p>
-        </section>
+        </>
       )}
 
       <p className="center">
