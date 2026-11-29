@@ -54,4 +54,7 @@ export const api = {
     call<void>('delete_wish_item', { p_token: token, p_id: id }),
   setDoneShopping: (token: string, done: boolean) =>
     call<void>('set_done_shopping', { p_token: token, p_done: done }),
+  /** `to` is 'giftee' (writing as their Santa) or 'santa' (writing to my Santa). */
+  sendMessage: (token: string, to: 'giftee' | 'santa', body: string) =>
+    call<void>('send_message', { p_token: token, p_to: to, p_body: body }),
 };

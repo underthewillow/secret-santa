@@ -25,6 +25,19 @@ export function countdownLabel(isoDate: string, now: Date = new Date()): string 
   return 'Hope it was merry!';
 }
 
+/** "Just now", "5 min ago", "3:04 PM" (today), "Yesterday", "Nov 27". */
+export function formatMessageTime(iso: string, now: Date = new Date()): string {
+  const at = new Date(iso);
+  const minutes = Math.floor((now.getTime() - at.getTime()) / 60_000);
+  if (minutes < 1) return 'Just now';
+  if (minutes < 60) return `${minutes} min ago`;
+  const sameDay = at.toDateString() === now.toDateString();
+  if (sameDay) return at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  if (at.toDateString() === yesterday.toDateString()) return 'Yesterday';
+  return at.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
 /** "Thursday, December 24" */
 export function formatExchangeDate(isoDate: string): string {
   return parseLocalDate(isoDate).toLocaleDateString('en-US', {

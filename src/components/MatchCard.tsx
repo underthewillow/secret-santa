@@ -1,14 +1,17 @@
 import { useState } from 'react';
 import { api, type Me } from '../api';
+import { Chat } from './Chat';
 import { WishList } from './WishList';
 
 interface Props {
   token: string;
   data: Me;
+  /** Newest reply from the giftee already seen before this visit. */
+  newSince: string | null;
   onChanged: () => Promise<void>;
 }
 
-export function MatchCard({ token, data, onChanged }: Props) {
+export function MatchCard({ token, data, newSince, onChanged }: Props) {
   const { giftee, me } = data;
 
   if (!giftee) {
@@ -41,7 +44,23 @@ export function MatchCard({ token, data, onChanged }: Props) {
         <h3 className="section-label">{firstName}'s wish list</h3>
         <WishList
           items={giftee.wishlist}
-          empty={`${firstName} hasn't added any ideas yet. Check back later.`}
+          empty={`${firstName} hasn't added any ideas yet. Check back later, or ask below.`}
+        />
+      </div>
+
+      <div id="giftee-chat">
+        <h3 className="section-label">Ask {firstName} anonymously</h3>
+        <Chat
+          messages={data.chatWithGiftee}
+          otherLabel={firstName}
+          newSince={newSince}
+          emptyText={`Not sure what to get? Ask ${firstName} a question. They'll only see it's from "Your Secret Santa".`}
+          placeholder={`Ask ${firstName} something…`}
+          hint="Don't sign your name!"
+          onSend={async (body) => {
+            await api.sendMessage(token, 'giftee', body);
+            await onChanged();
+          }}
         />
       </div>
 

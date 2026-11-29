@@ -3,8 +3,15 @@ import { api, type Me } from '../api';
 import { Spinner } from '../components/Layout';
 import { MatchCard } from '../components/MatchCard';
 import { MyWishList } from '../components/MyWishList';
+import { SantaChat } from '../components/SantaChat';
 import { countdownLabel, formatBudget, formatExchangeDate } from '../lib/format';
 import { personalLink } from '../lib/token';
+import { countUnread, latestFromOther, readLastSeen, writeLastSeen } from '../lib/unread';
+
+const REFRESH_MS = 30_000;
+
+type Thread = 'giftee' | 'santa';
+type SeenAt = Record<Thread, string | null>;
 
 interface Props {
   token: string;
@@ -39,6 +46,41 @@ export function Participant({ token, justCreated, onForget, onLoaded }: Props) {
     setData(await api.getMe(token));
   }, [token]);
 
+  // Keep messages fresh: re-check every 30 seconds while the page is visible,
+  // and right away when someone comes back to the tab.
+  useEffect(() => {
+    const tick = () => {
+      if (document.visibilityState === 'visible') refresh().catch(() => {});
+    };
+    const id = window.setInterval(tick, REFRESH_MS);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener('visibilitychange', tick);
+    };
+  }, [refresh]);
+
+  // What this device had already seen before this visit (read once per load).
+  const [seenBefore, setSeenBefore] = useState<SeenAt | null>(null);
+  const year = data?.settings.year;
+  useEffect(() => {
+    if (year === undefined) return;
+    setSeenBefore({
+      giftee: readLastSeen(token, year, 'giftee'),
+      santa: readLastSeen(token, year, 'santa'),
+    });
+  }, [token, year]);
+
+  // Everything on screen now counts as seen for the next visit.
+  useEffect(() => {
+    if (!data) return;
+    const y = data.settings.year;
+    const g = latestFromOther(data.chatWithGiftee);
+    const s = latestFromOther(data.chatWithSanta);
+    if (g) writeLastSeen(token, y, 'giftee', g);
+    if (s) writeLastSeen(token, y, 'santa', s);
+  }, [data, token]);
+
   if (error) {
     return (
       <div className="card stack">
@@ -51,9 +93,12 @@ export function Participant({ token, justCreated, onForget, onLoaded }: Props) {
     );
   }
 
-  if (!data) return <Spinner />;
+  if (!data || !seenBefore) return <Spinner />;
 
   const { me, settings } = data;
+  const inDraw = data.giftee !== null;
+  const unreadFromGiftee = countUnread(data.chatWithGiftee, seenBefore.giftee);
+  const unreadFromSanta = countUnread(data.chatWithSanta, seenBefore.santa);
 
   return (
     <div className="stack">
@@ -68,7 +113,34 @@ export function Participant({ token, justCreated, onForget, onLoaded }: Props) {
         </div>
       </div>
 
-      <MatchCard token={token} data={data} onChanged={refresh} />
+      {(unreadFromSanta > 0 || unreadFromGiftee > 0) && (
+        <div className="notice new-messages" role="status">
+          <strong>💬 You have new messages!</strong>
+          <div className="pills">
+            {unreadFromSanta > 0 && (
+              <button className="pill red pill-btn" onClick={() => scrollToId('santa-chat')}>
+                {unreadFromSanta} from your Secret Santa
+              </button>
+            )}
+            {unreadFromGiftee > 0 && data.giftee && (
+              <button className="pill green pill-btn" onClick={() => scrollToId('giftee-chat')}>
+                {unreadFromGiftee} from {data.giftee.name.split(' ')[0]}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      <MatchCard token={token} data={data} newSince={seenBefore.giftee} onChanged={refresh} />
+
+      {inDraw && (
+        <SantaChat
+          token={token}
+          messages={data.chatWithSanta}
+          newSince={seenBefore.santa}
+          onChanged={refresh}
+        />
+      )}
 
       <MyWishList token={token} items={data.myWishlist} onChanged={refresh} />
 
@@ -89,6 +161,11 @@ export function Participant({ token, justCreated, onForget, onLoaded }: Props) {
       </p>
     </div>
   );
+}
+
+// Scrolls without touching the URL fragment, which holds the personal token.
+function scrollToId(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function OrganizerLinkNotice({ token }: { token: string }) {
