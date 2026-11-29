@@ -11,6 +11,12 @@ A small web app for our family's Secret Santa (about 10 people across a few hous
 | Hosting | **GitHub Pages** (static site, free because the repo is public) |
 | Data | **Supabase** (Postgres) on the free tier |
 | Style | Cozy and festive: warm reds and greens, light snow, easy to read on a phone |
+| Name | Secret Santa |
+| Budget | $50 per gift (organizer can change it) |
+| Exchange date | Christmas Eve or Christmas Day. The organizer picks the date in settings (default Dec 24). |
+| Frontend | Vite + React + TypeScript, deployed to GitHub Pages by a GitHub Actions workflow |
+| Backend | Supabase Postgres, with tables, security rules and functions kept as SQL migrations in `supabase/migrations/` |
+| Tests | Vitest for frontend logic, plus SQL checks that the draw follows every exclusion |
 
 ## Features
 
@@ -19,12 +25,13 @@ A small web app for our family's Secret Santa (about 10 people across a few hous
 - **Wish list.** Add gift ideas. Your Secret Santa can see them.
 - **Anonymous questions.** Ask your giftee a question ("what size are you?") without revealing who you are. They can answer it.
 - **Budget and reveal date.** Show the spending limit and a countdown to the exchange.
+- **Done shopping.** Check a box when your gift is bought. You can uncheck it if plans change.
 
 ### For the organizer
 - **Exclusion rules.** Stop certain pairs from drawing each other (spouses, same household).
 - **Remember past years.** Avoid repeating last year's pairs.
 - **Redo the draw.** Reshuffle if someone joins late or drops out.
-- **Check-in status.** See who has opened their link and filled in a wish list, without seeing any matches.
+- **Status board.** For each person, see whether they've opened their link, filled in a wish list and finished shopping. No matches are shown.
 - **The organizer plays too.** The organizer screens never show matches.
 
 ## How it works
@@ -39,8 +46,12 @@ GitHub Pages only serves static files, so all secrets and rules live in Supabase
 
 > Caveat: as the owner of the Supabase project, the organizer *could* look up matches in the Supabase dashboard. The app never shows them, so the rule is simply: don't peek.
 
-## Still to decide
-- App name / title
-- Budget amount and exchange/reveal date
-- Participant list, households and exclusions (entered in the app, **never committed to the repo**)
-- Frontend stack (leaning Vite + React + TypeScript, deployed to Pages by GitHub Actions)
+## Entered in the app, not in the repo
+- Participant list, households and exclusions. This data lives only in Supabase and is **never committed to the repo**.
+
+## Build order
+1. Supabase project, tables, security rules and functions (draw, wish lists, messages, status)
+2. Site skeleton with festive theme, deployed to GitHub Pages
+3. Participant view: match, giftee's wish list, own wish list, done-shopping checkbox, countdown
+4. Anonymous questions
+5. Organizer view: participants, households and exclusions, draw/redraw, status board, past years
