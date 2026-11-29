@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { api, type Me } from '../api';
 import { Spinner } from '../components/Layout';
+import { MatchCard } from '../components/MatchCard';
+import { MyWishList } from '../components/MyWishList';
 import { countdownLabel, formatBudget, formatExchangeDate } from '../lib/format';
 import { personalLink } from '../lib/token';
 
@@ -32,6 +34,11 @@ export function Participant({ token, justCreated, onForget, onLoaded }: Props) {
     };
   }, [token, onLoaded]);
 
+  // Re-fetch after a change, without flashing the loading spinner.
+  const refresh = useCallback(async () => {
+    setData(await api.getMe(token));
+  }, [token]);
+
   if (error) {
     return (
       <div className="card stack">
@@ -46,7 +53,7 @@ export function Participant({ token, justCreated, onForget, onLoaded }: Props) {
 
   if (!data) return <Spinner />;
 
-  const { me, settings, giftee } = data;
+  const { me, settings } = data;
 
   return (
     <div className="stack">
@@ -61,24 +68,9 @@ export function Participant({ token, justCreated, onForget, onLoaded }: Props) {
         </div>
       </div>
 
-      <section className="card festive">
-        {giftee ? (
-          <>
-            <p className="muted">This year you're the Secret Santa for</p>
-            <p className="match-name">{giftee.name}</p>
-            <p className="muted small">Shh! Keep it secret.</p>
-          </>
-        ) : (
-          <>
-            <h2>Names haven't been drawn yet</h2>
-            <p className="muted">
-              {me.isOrganizer
-                ? "Once everyone's added, you'll draw names from your organizer tools."
-                : "Check back soon. You'll find out who you're buying for right here."}
-            </p>
-          </>
-        )}
-      </section>
+      <MatchCard token={token} data={data} onChanged={refresh} />
+
+      <MyWishList token={token} items={data.myWishlist} onChanged={refresh} />
 
       {me.isOrganizer && (
         <section className="card">

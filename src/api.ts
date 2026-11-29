@@ -48,4 +48,10 @@ export const api = {
   isSetUp: () => call<boolean>('is_set_up'),
   setupOrganizer: (name: string) => call<string>('setup_organizer', { p_name: name }),
   getMe: (token: string) => call<Me>('get_me', { p_token: token }),
+  addWishItem: (token: string, text: string, url: string | null) =>
+    call<string>('add_wish_item', { p_token: token, p_text: text, p_url: url }),
+  deleteWishItem: (token: string, id: string) =>
+    call<void>('delete_wish_item', { p_token: token, p_id: id }),
+  setDoneShopping: (token: string, done: boolean) =>
+    call<void>('set_done_shopping', { p_token: token, p_done: done }),
 };

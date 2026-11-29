@@ -216,6 +216,139 @@ a {
   overflow-wrap: anywhere;
 }
 
+.section-label {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin: 0 0 8px;
+}
+
+/* ---------- Wish lists ---------- */
+.wish-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.wish-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--card-border);
+}
+.wish-item:first-child {
+  border-top: none;
+  padding-top: 2px;
+}
+.wish-bullet {
+  color: var(--gold);
+  line-height: 1.55;
+  flex: none;
+}
+.wish-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.wish-text {
+  overflow-wrap: anywhere;
+}
+.wish-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.wish-link:hover {
+  text-decoration: underline;
+}
+.wish-empty {
+  margin: 0;
+  font-style: italic;
+}
+.wish-form {
+  padding-top: 4px;
+}
+
+.icon-btn {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: -4px -6px 0 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.icon-btn:hover {
+  background: var(--red-tint);
+  color: var(--red-strong);
+}
+.icon-btn[disabled] {
+  opacity: 0.4;
+  cursor: wait;
+}
+
+/* ---------- Done-shopping checkbox ---------- */
+.check-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--card-border);
+  background: var(--bg-glow);
+  font-weight: 400;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.check-card:hover {
+  border-color: var(--green);
+}
+.check-card.checked {
+  background: var(--green-tint);
+  border-color: var(--green);
+}
+.check-card input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.check-box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 8px;
+  border: 2px solid var(--green);
+  background: var(--card);
+  color: var(--card);
+  font-weight: 800;
+}
+.check-card.checked .check-box {
+  background: var(--green);
+}
+.check-card input:focus-visible + .check-box {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.check-hint {
+  display: block;
+  margin-top: 2px;
+}
+
 /* ---------- Forms ---------- */
 label {
   display: block;
